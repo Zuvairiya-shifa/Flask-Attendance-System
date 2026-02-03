@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success - Attendance System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="form-box">
+            <div class="header-bar">
+                <h1>✅ Success!</h1>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </div>
+            
+            <div class="success-message">
+                <p>Attendance has been recorded and email sent successfully!</p>
+            </div>
+            
+            <div class="details-box">
+                <h3>📝 Attendance Details</h3>
+                <p><strong>Class/Section:</strong> {{ class_name }}</p>
+                <p><strong>Roll Numbers:</strong> {{ rolls }}</p>
+                <p><strong>Email Sent To:</strong> {{ email }}</p>
+                <p><strong>Timestamp:</strong> {{ now.strftime('%Y-%m-%d %H:%M:%S') if now else 'Just now' }}</p>
+            </div>
+            
+            <div class="button-group">
+                <a href="{{ url_for('attendance') }}" class="btn">Submit Another Attendance</a>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

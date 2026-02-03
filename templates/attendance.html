@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - Attendance System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="form-box">
+            <div class="header-bar">
+                <h1>📋 Attendance Entry</h1>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </div>
+            
+            <p class="welcome">Welcome, <strong>{{ session.username }}</strong>!</p>
+            
+            <!-- Display flash messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <!-- Attendance form -->
+            <form method="POST" action="{{ url_for('attendance') }}">
+                <div class="form-group">
+                    <label for="class_name">Class / Section Name</label>
+                    <input type="text" id="class_name" name="class_name" required 
+                           placeholder="e.g., CSE-3A, ECE-2B" autofocus>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rolls">Roll Numbers (comma-separated)</label>
+                    <textarea id="rolls" name="rolls" rows="4" required 
+                              placeholder="e.g., 101, 102, 103, 104"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Recipient Email Address</label>
+                    <input type="email" id="email" name="email" required 
+                           placeholder="e.g., hod@college.edu">
+                </div>
+                
+                <button type="submit" class="btn">Send Attendance Email</button>
+            </form>
+            
+            <div class="info-box">
+                <p><strong>📧 Note:</strong> Make sure SMTP settings are configured in config.py</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
