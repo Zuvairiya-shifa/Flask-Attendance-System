@@ -10,7 +10,7 @@ from email.mime.multipart import MIMEMultipart
 from datetime import datetime
 
 # Import configuration and database modules
-import config
+import  config
 from db import validate_user, save_attendance, get_db_connection
 
 # Initialize Flask application
